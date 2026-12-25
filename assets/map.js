@@ -1,4 +1,4 @@
-// Renders ai/data/*.md as a MarkMap tree and as a readable list. Edit the .md files, not this one.
+// Renders the lists in ai/<section>/README.md as a MarkMap tree and as a readable list. Edit those files, not this one.
 (async () => {
   const { base, sections } = document.body.dataset;
   const mapEl = document.getElementById('map'), listEl = document.getElementById('list'), names = sections.split(' ');
@@ -32,8 +32,8 @@
   };
   // no-cache: always check for a newer version, so visitors never see an outdated list.
   const files = await Promise.all(names.map(async n => {
-    const r = await fetch(`${base}data/${n}.md`, { cache: 'no-cache' });
-    if (!r.ok) throw new Error(`${n}.md: ${r.status}`);
+    const r = await fetch(`${base}${n}/README.md`, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(`${n}/README.md: ${r.status}`);
     return r.text();
   }));
   const roots = files.map((f, i) => t.transform(headings(f, names[i])).root);

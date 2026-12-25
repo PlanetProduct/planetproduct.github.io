@@ -2,15 +2,17 @@
 
 AI tools, prompts, skills and resources curated by [Planet Product](https://www.planetproduct.org/).
 
-The master list is five Markdown files in `ai/data/`. Edit those and every page updates; there is no build step.
+The master list is five Markdown files, one in each section's folder. Edit those and every page updates; there is no build step.
 
-| File | Page |
+| List | Page |
 |---|---|
-| `tools.md` | `/ai/tools/`: short curated list |
-| `prompts.md` | `/ai/prompts/` |
-| `skills.md` | `/ai/skills/` |
-| `resources.md` | `/ai/resources/`: talks, papers, podcasts, courses |
-| `landscape.md` | `/ai/landscape/`: everything else |
+| [`ai/tools/README.md`](ai/tools/README.md) | `/ai/tools/`: short curated list |
+| [`ai/prompts/README.md`](ai/prompts/README.md) | `/ai/prompts/` |
+| [`ai/skills/README.md`](ai/skills/README.md) | `/ai/skills/` |
+| [`ai/resources/README.md`](ai/resources/README.md) | `/ai/resources/`: talks, papers, podcasts, courses |
+| [`ai/landscape/README.md`](ai/landscape/README.md) | `/ai/landscape/`: everything else |
+
+Supporting files for an item (images, attachments, demos) go in a subfolder of its section, e.g. `ai/skills/some-skill/`.
 
 Headings become tree nodes. Text under a heading shows only in the list view.
 Put copyable text, such as a prompt, in a ``` block under its heading: it gets a Copy button, and its tree node links to it.
