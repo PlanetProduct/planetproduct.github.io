@@ -10,8 +10,10 @@
 ### [AI Incident Database](https://incidentdatabase.ai)
 ### [Palisade AI](https://palisaderesearch.org/)
 ### [Google SynthID](https://deepmind.google/technologies/synthid/)
+
 ## Evals
 ### [LangSmith](https://www.langchain.com/langsmith)
+
 ## Leaderboards, Benchmarks
 ### [Open LLMs Leaderboard](https://huggingface.co/spaces/HuggingFaceH4/open_llm_leaderboard)
 ### [HD Robots](https://hdrobots.com)
@@ -24,6 +26,7 @@
 ### [OpenRouter LLM Rankings](https://openrouter.ai/rankings)
 ### [Is AI Profitable](https://isaiprofitable.com/)
 ### [Claude Code Usage](https://github.com/phuryn/claude-usage/)
+
 ## Talks & Papers
 ### [Every Company Needs an AI Strategy](https://sarahguo.com/blog/everycompany)
 ### [AI for the next Era](https://youtu.be/WHoWGNQRXb0)
@@ -41,6 +44,7 @@
 ### [What is the Role of Small Models in the LLM Era: A Survey](https://arxiv.org/abs/2409.06857)
 ### [Software 3.0](https://www.youtube.com/watch?v=LCEmiRjPEtQ)
 ### [METR](https://metr.org/)
+
 ## Podcasts
 ### [Possible](https://www.possible.fm)
 ### [No Priors](https://no-priors.com)
@@ -51,8 +55,10 @@
 #### [Greg Brockman](https://youtu.be/bIrEM2FbOLU)
 #### [Andrej Karpathy](https://www.youtube.com/watch?v=cdiD-9MMpb0)
 #### [Dario Amodei](https://youtu.be/ugvHCXCOmm4)
+
 ## Reports
 ### [State of AI](https://www.stateof.ai)
+
 ## Courses
 ### [Artificial Intelligence for Beginners - A Curriculum by Microsoft](https://microsoft.github.io/AI-For-Beginners/)
 ### [Google Introduction to Generative AI](https://www.cloudskillsboost.google/journeys/118)
@@ -61,6 +67,7 @@
 ### [DeepLearning.ai](https://www.deeplearning.ai/)
 ### [Maven Lightning Lessons](https://maven.com/lightning-lessons?topic=AI)
 ### [OpenAI Academy](https://academy.openai.com)
+
 ## Product Management
 ### [MTP x Pendo AI Knowledge Hub](https://www.mindtheproduct.com/ai-knowledge-hub/)
 ### [Amazon AI Ready](https://www.aboutamazon.com/news/aws/aws-free-ai-skills-training-courses)
@@ -69,6 +76,7 @@
 ### [ProductLaunch GPT](https://chat.openai.com/g/g-BCVjDebQU-productlaunch-gpt)
 ### [User Persona Generator](https://founderpal.ai/user-persona-generator)
 ### [Loomos](https://www.loomos.co)
+
 ## Tutorials
 ### [How to Build an AI Document Chatbot in 10 Minutes](https://www.youtube.com/watch?v=riXpu1tHzl0)
 ### [How to research the web with Perplexity AI](https://www.bensbites.com/tutorial/how-to-research-the-web-with-perplexity-ai)
@@ -80,8 +88,10 @@
 ### [Microsoft AI Agents for Beginners](https://github.com/microsoft/ai-agents-for-beginners/)
 ### [Language Model Builder](https://languagemodelbuilder.com/)
 ### [5-Day AI Agents: Intensive Vibe Coding Course With Google](https://www.kaggle.com/competitions/5-day-ai-agents-intensive-vibecoding-course-with-google)
+
 ## Jobs
 ### [WorkInAI](https://workinai.xyz)
+
 ## Standards
 ### [MCP](https://modelcontextprotocol.io/)
 ### [Agentic AI Foundation](https://aaif.io/)
