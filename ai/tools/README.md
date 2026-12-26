@@ -12,7 +12,7 @@ AI-assisted notes for meetings, videos and podcasts
 ## [Reclaim](https://reclaim.ai/)
 Auto-schedules meetings and focus time
 
-## [NotebookLM](https://notebooklm.google/)
+## [Gemini Notebook](https://notebook.google/)
 Learning, and summarizing long YouTube videos
 ### [Related post](https://twitter.com/dr_cintas/status/1687179030993248257)
 ### [Related post](https://x.com/rohanpaul_ai/status/1836209374412357925)
@@ -20,7 +20,7 @@ Learning, and summarizing long YouTube videos
 ## [Gamma](https://gamma.app/)
 Presentations and presentation assets
 
-## [v0](https://v0.dev/)
+## [v0](https://v0.app/)
 Building and updating web pages
 ### [Vercel](https://vercel.com/)
 ### [Demo](https://x.com/sashatwitts/status/1859745659202744511)
