@@ -47,6 +47,13 @@ Go beyond instruction—design interactions
 ### [Sycophancy countermeasures](https://www.linkedin.com/feed/update/urn:li:activity:7353394288665182208)
 Meta-prompt for lowering sycophancy levels
 
+### Start a project with a plan
+Sets roles and a goal, then tracks progress in a checklist
+
+```text
+I am <role>. I want to <goal>. You will <play role / give support in this way>. Start a plan.md with a checklist of things we need to do, and check them off as we go.
+```
+
 ## Image Generation
 
 ### [Advanced Image Generator](https://x.com/godofprompt/status/1909741000861663713)
