@@ -37,6 +37,7 @@
 ###### [Standard](https://llmstxt.org/)
 ##### [CommonCrawl](https://commoncrawl.org/)
 #### [AnyDoc](https://github.com/firecrawl/anydoc)
+#### [memvid](https://github.com/Olow304/memvid)
 ### Multi-Modal
 #### [GPT-4V](https://openai.com/index/chatgpt-can-now-see-hear-and-speak/)
 #### [Reka](https://www.reka.ai)
@@ -54,6 +55,7 @@
 #### [Open WebUI](https://openwebui.com/?sort=hot)
 #### [MiniMax H3 inference engine](https://github.com/antirez/h3.c)
 #### [OffGrid AI](https://getoffgridai.co/)
+#### [Petals.dev](https://petals.dev)
 ### OCR, Object Recognition
 #### Microsoft Florence-2
 ##### [Related post](https://x.com/dylfreed/status/1803502158672761113)
@@ -93,8 +95,6 @@
 #### [Manus](https://manus.im/)
 
 ## Personal Productivity
-### a16z Market Map
-#### [Related post](https://twitter.com/omooretweets/status/1760000618557735289)
 ### Search & Chatbots
 #### [Bing Chat](https://www.bing.com/chat)
 #### [YouTube to Chatbot](https://github.com/emmethalm/youtube-to-chatbot)
@@ -240,6 +240,7 @@
 #### [NightCafe](https://creator.nightcafe.studio)
 #### [Nano Banana](https://nanobanana.ai/)
 #### [ComfyUI](https://comfy.org/)
+#### [Tattoos AI](https://www.tattoosai.com/)
 ### Video
 #### NeRF #RabbitHole (link to come)
 #### [nVidia Text 2 Video](https://research.nvidia.com/labs/toronto-ai/VideoLDM/)
@@ -377,20 +378,22 @@
 
 ## Simulation
 ### [Deaddit](https://github.com/CubicalBatch/deaddit)
+### [You're the OS](https://github.com/plbrault/youre-the-os)
 
 ## Social
 ### [Moltbook](https://www.moltbook.com/)
 ### [BirdClaw](https://birdclaw.sh/)
 
-## Other
-### [Tattoos AI](https://www.tattoosai.com/)
+## Special
 ### [SQLr](https://t.co/abHsKzWYGW)
 #### [Related post](https://x.com/rishdotblog/status/1752329471867371659)
 ### [InceptionLabs.ai](https://www.inceptionlabs.ai/)
-### [memvid](https://github.com/Olow304/memvid)
+
+## Hardware, OS
 ### [Souffle](https://www.souffle.today/)
-### [Petals.dev](https://petals.dev)
-### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
 ### [Groq LPU](https://groq.com)
 ### [Ghostbusters](https://github.com/alanagoyal/ghostbusters)
-### [You're the OS](https://github.com/plbrault/youre-the-os)
+
+## Other
+### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
+### [a16z Market Map](https://twitter.com/omooretweets/status/1760000618557735289)
