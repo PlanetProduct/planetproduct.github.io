@@ -41,7 +41,6 @@
 ### Multi-Modal
 #### [GPT-4V](https://openai.com/index/chatgpt-can-now-see-hear-and-speak/)
 #### [Reka](https://www.reka.ai)
-##### [Related post](https://x.com/RekaAILabs/status/177989462233418959)
 #### [GPT-4o](https://openai.com/index/hello-gpt-4o/)
 #### [Cartesia](https://cartesia.ai)
 #### [Meta NotebookLlama](https://github.com/meta-llama/llama-recipes/tree/main/recipes/quickstart/NotebookLlama)
@@ -88,7 +87,7 @@
 #### [gstack](https://github.com/garrytan/gstack)
 ##### [Related post](https://x.com/0xburdete/status/2133233238004957316)
 #### [Hermes](https://hermes-agent.nousresearch.com/)
-#### [Openworker](https://openworker.com/)
+#### [Openworker](https://github.com/andrewyng/openworker)
 #### [MyClaw](https://myclaw.ai/)
 #### [Manus](https://manus.im/)
 
@@ -97,7 +96,7 @@
 #### [Bing Chat](https://www.bing.com/chat)
 #### [YouTube to Chatbot](https://github.com/emmethalm/youtube-to-chatbot)
 #### [Epsilon - Discontinued](https://epsilon-ai.com)
-#### [Metaphor](https://metaphor.systems)
+#### [Exa](https://exa.ai/)
 #### [CopilotKit](https://github.com/CopilotKit/CopilotKit)
 #### [Threado - Discontinued](https://www.threado.com)
 #### [Chat to API - Discontinued](https://www.imprompt.ai)
@@ -166,7 +165,7 @@
 #### [LLM Report - Discontinued](https://llm.report)
 #### [ChartGenAI - Discontinued](https://einblick.ai)
 #### [BricksLLM](https://github.com/bricks-cloud/BricksLLM)
-#### [Galileo](https://www.rungalileo.io)
+#### [Galileo](https://www.splunk.com/en_us/products/agent-observability.html)
 #### [Berrijam](https://www.berrijam.com)
 ### CX
 #### [Decagon](https://decagon.ai/)
@@ -187,7 +186,7 @@
 ### [Respell - Discontinued](https://www.respell.ai)
 ### [Everlearns Mindmap](https://everlearns.com/mindmap-generator)
 ### Kompas - Discontinued
-### [RabbitHoles AI](https://www.rabbitholes.ai/)
+### [Slashspace](https://www.slashspace.ai/)
 ### [OpenNote - Discontinued](https://www.opennote.com/)
 #### Language
 ##### [Kannada Gottu GPT](https://t.co/Cipx6TvjaL)
@@ -236,7 +235,7 @@
 #### [GenTube](https://www.gentube.app/)
 #### [RetroDiffusion](https://www.retrodiffusion.ai/)
 #### [NightCafe](https://creator.nightcafe.studio)
-#### [Nano Banana](https://nanobanana.ai/)
+#### [Nano Banana](https://deepmind.google/models/nano-banana/)
 #### [ComfyUI](https://comfy.org/)
 #### [Tattoos AI](https://www.tattoosai.com/)
 ### Video
@@ -248,7 +247,7 @@
 #### [MemeMorph](https://www.mememorph.com )
 #### [Descript](https://www.descript.com/)
 #### Synchronicity - Discontinued
-#### [Augie](https://augxlabs.com)
+#### [Augie - Discontinued](https://augxlabs.com)
 #### [D3GA](https://zielon.github.io/d3ga/)
 #### [Pika](https://pika.art/login)
 #### [Assistive](https://assistive.chat)
@@ -320,8 +319,8 @@
 ##### [Pitch Deck](https://x.com/chiefaioffice/status/1808942382097846302)
 #### [Lovable](https://lovable.dev/)
 #### [Bolt](https://bolt.new/)
-#### [Cosine Genie](https://cosine.sh/genie)
-#### [Windsurf](https://windsurf.com/)
+#### [Cosine](https://cosine.sh/)
+#### [Devin Desktop](https://devin.ai/desktop)
 #### [Google Cloud IDE](http://ide.cloud.google.com)
 ##### [Related post](https://x.com/rseroter/status/1904250546506338733)
 #### [Google Firebase Studio](https://firebase.google.com/)
