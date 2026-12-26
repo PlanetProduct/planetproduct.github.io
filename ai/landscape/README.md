@@ -255,7 +255,7 @@
 ##### [Related post](https://x.com/henryruhs/status/1699362697941254629)
 #### [MemeMorph](https://www.mememorph.com )
 #### [Descript](https://www.descript.com/)
-#### [Synchronicity](https://getsynchronicity.io)
+#### Synchronicity - Discontinued
 #### [Augie](https://augxlabs.com)
 #### [D3GA](https://zielon.github.io/d3ga/)
 #### [Pika](https://pika.art/login)
@@ -373,7 +373,6 @@
 ## Other
 ### [SolveIntelligence](https://www.solveintelligence.com/)
 ### [ResumeGPT](https://chat.openai.com/g/g-GmR1b59gD-resumegpt)
-### [Outside](https://outside.so)
 ### [Tattoos AI](https://www.tattoosai.com/)
 ### [SQLr](https://t.co/abHsKzWYGW)
 #### [Related post](https://x.com/rishdotblog/status/1752329471867371659)
@@ -389,7 +388,6 @@
 #### [Metaview](https://www.metaview.ai)
 #### [Paradox](https://www.paradox.ai)
 #### [Superinterviews](https://superinterviews.com/)
-### [CPU Made](https://www.cpumade.com)
 ### [Petals.dev](https://petals.dev)
 ### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
 ### [Groq LPU](https://groq.com)
