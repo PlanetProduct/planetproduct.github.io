@@ -10,7 +10,7 @@ AI prompts for ChatGPT & Midjourney designed to supercharge your business and bo
 
 ### [Google Gemini Prompt Gallery](https://ai.google.dev/gemini-api/prompts)
 
-### [ChatGPT Prompt Packs for Any Role](https://academy.openai.com/public/tags/prompt-packs-6849a0f98c613939acef841c)
+### [ChatGPT Prompt Packs for Any Role](https://academy.openai.com/public/resources/chatgpt-for-any-role)
 Learn use cases and prompts for any role
 
 ## Prompt Optimization
