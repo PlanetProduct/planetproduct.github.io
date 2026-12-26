@@ -65,7 +65,7 @@
 
 ## Agents
 ### [AgentGPT](https://agentgpt.reworkd.ai)
-### [OpenCopilot](https://github.com/openchatai/OpenCopilot)
+### [OpenCopilot - Discontinued](https://github.com/openchatai/OpenCopilot)
 ### [LaVague](https://github.com/lavague-ai/LaVague)
 ### [Payman](https://www.paymanai.com)
 ### [AWS Labs Multi Agent Orchestrator](https://github.com/awslabs/multi-agent-orchestrator)
@@ -96,30 +96,30 @@
 ### Search & Chatbots
 #### [Bing Chat](https://www.bing.com/chat)
 #### [YouTube to Chatbot](https://github.com/emmethalm/youtube-to-chatbot)
-#### [Epsilon](https://epsilon-ai.com)
+#### [Epsilon - Discontinued](https://epsilon-ai.com)
 #### [Metaphor](https://metaphor.systems)
 #### [CopilotKit](https://github.com/CopilotKit/CopilotKit)
-#### [Threado](https://www.threado.com)
-#### [Chat to API](https://www.imprompt.ai)
+#### [Threado - Discontinued](https://www.threado.com)
+#### [Chat to API - Discontinued](https://www.imprompt.ai)
 ### Assistants
-#### [Sonero.ai](https://sonero.ai)
+#### [Sonero.ai - Discontinued](https://sonero.ai)
 #### [Before Sunset](https://www.beforesunset.ai)
 #### [Companion App](https://github.com/a16z-infra/companion-app)
 #### Essay Copilot
 ##### [Related post](https://twitter.com/karpathy/status/1670871847683112960)
-#### [Poised](https://poised.com)
+#### [Poised - Discontinued](https://poised.com)
 #### [HeyData](https://heydata.org)
 #### [Martin](https://www.trymartin.com)
 #### [Jace](https://www.jace.ai/)
-#### [Mindy](https://mindy.com/product)
-#### [Cobot](https://cobot.co/)
+#### [Mindy - Discontinued](https://mindy.com/product)
+#### [Cobot - Discontinued](https://cobot.co/)
 #### [Clicky](https://www.heyclicky.com/)
 #### [Milo](https://joinmilo.com)
 ### 2nd Brain
 #### Apollo
 ##### [Related post](https://twitter.com/localghost/status/1658926492179394565)
 #### [Quivr](https://github.com/StanGirard/quivr)
-#### [My GPT Brain](https://mygptbrain.com/)
+#### [My GPT Brain - Discontinued](https://mygptbrain.com/)
 #### [ODIN](https://github.com/memgraph/odin)
 #### [AI Assistant for Obsidian](https://bagerbach.com/blog/obsidian-ai)
 #### [Mapify](https://mapify.so/)
@@ -130,7 +130,7 @@
 #### [SuperWhisper](https://superwhisper.com)
 #### [Compress](https://github.com/eschluntz/compress)
 #### [macOSpilot](https://github.com/elfvingralf/macOSpilot-ai-assistant)
-#### [Screenshot Renamer](https://8295598190995.gumroad.com/l/screenshotsave)
+#### [Screenshot Renamer - Discontinued](https://8295598190995.gumroad.com/l/screenshotsave)
 #### [Local File Organizer](https://github.com/QiuYannnn/Local-File-Organizer)
 ##### [Related post](https://x.com/rohanpaul_ai/status/1837985813935641024)
 ### Agentic Browsers
@@ -163,8 +163,8 @@
 #### [Ambient](https://www.ambient.us/)
 ### Analytics & FinOps
 #### [ChartGPT](https://chartgpt.io)
-#### [LLM Report](https://llm.report)
-#### [ChartGenAI](https://einblick.ai)
+#### [LLM Report - Discontinued](https://llm.report)
+#### [ChartGenAI - Discontinued](https://einblick.ai)
 #### [BricksLLM](https://github.com/bricks-cloud/BricksLLM)
 #### [Galileo](https://www.rungalileo.io)
 #### [Berrijam](https://www.berrijam.com)
@@ -184,11 +184,11 @@
 ### [Hugging Face](https://huggingface.co)
 ### [Scribe](https://get.scribehow.com/ai-scribe/)
 ### [Instagraph](https://instagraph.ai)
-### [Respell](https://www.respell.ai)
+### [Respell - Discontinued](https://www.respell.ai)
 ### [Everlearns Mindmap](https://everlearns.com/mindmap-generator)
-### [Kompas](https://kompas.ai/)
+### Kompas - Discontinued
 ### [RabbitHoles AI](https://www.rabbitholes.ai/)
-### [OpenNote](https://www.opennote.com/)
+### [OpenNote - Discontinued](https://www.opennote.com/)
 #### Language
 ##### [Kannada Gottu GPT](https://t.co/Cipx6TvjaL)
 ###### [Related post](https://x.com/harishkgarg/status/1727194481165037625)
@@ -197,12 +197,12 @@
 ### Writing
 #### [DREAM.page](https://dream.page/waitlist)
 #### [Bearly.ai](https://bearly.ai/)
-#### [Tome (BETA)](https://beta.tome.app)
+#### [Tome (BETA) - Discontinued](https://beta.tome.app)
 #### [WriteHERE](https://writehere.site/)
 #### [Chronicle](https://chroniclehq.com/)
 #### Fiction
 ##### [Story AI](https://storyai.cc)
-##### [mpt-7b-storywriter](https://replicate.com/replicate/mpt-7b-storywriter)
+##### [mpt-7b-storywriter - Discontinued](https://replicate.com/replicate/mpt-7b-storywriter)
 ##### [SudoWrite](https://www.sudowrite.com)
 #### [Infinite Bookshelf](https://github.com/Bklieger/infinite-bookshelf)
 ### Design
@@ -252,10 +252,10 @@
 #### [D3GA](https://zielon.github.io/d3ga/)
 #### [Pika](https://pika.art/login)
 #### [Assistive](https://assistive.chat)
-#### [OpenAI Sora](https://openai.com/index/sora/)
+#### [OpenAI Sora - Discontinued](https://openai.com/index/sora/)
 #### [FocalML](https://focalml.com)
 ##### [Related post](https://twitter.com/properprompter/status/1746892671447117858)
-#### [Proteus 0.1](https://apparate.ai)
+#### Proteus 0.1 - Discontinued
 ##### [Related post](https://x.com/apparatelabs/status/1801285267674055095)
 #### [Luma Dream Machine](https://lumalabs.ai/dream-machine)
 #### [Google Veo 2](https://deepmind.google/technologies/veo/veo-2/)
@@ -391,5 +391,3 @@
 ### [Souffle](https://www.souffle.today/)
 ### [Groq LPU](https://groq.com)
 ### [Ghostbusters](https://github.com/alanagoyal/ghostbusters)
-
-## Other
