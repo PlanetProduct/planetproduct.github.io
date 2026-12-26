@@ -20,7 +20,7 @@
 ### [HD Robots](https://hdrobots.com)
 ### [TAAFT GPT - Most Saved](https://theresanaiforthat.com/gpts/most-saved/)
 ### [Chatbot Arena](https://lmarena.ai/)
-### [LiveCodeBench Pro](https://livecodebenchpro.com/)
+### [LiveCodeBench Pro](https://github.com/GavinZhengOI/LiveCodeBench-Pro)
 ### [Claude Count](https://www.claudecount.com/)
 ### [The Agent Company](https://the-agent-company.com/)
 ### [Artificial Analysis](https://artificialanalysis.ai/)
@@ -29,7 +29,6 @@
 ### [Claude Code Usage](https://github.com/phuryn/claude-usage/)
 
 ## Talks & Papers
-### [Every Company Needs an AI Strategy](https://sarahguo.com/blog/everycompany)
 ### [AI for the next Era](https://youtu.be/WHoWGNQRXb0)
 ### [Sparks of AGI: Early Experiments with GPT-4](https://www.youtube.com/watch?v=qbIk7-JPB2c)
 ### [John Oliver on AI](https://www.youtube.com/watch?v=Sqa8Zo2XWc4)
@@ -38,7 +37,7 @@
 ### [The Era of the AI Copilot](https://www.youtube.com/watch?v=FyY0fEO5jVY)
 ### [What we know about LLMs (Primer)](https://willthompson.name/what-we-know-about-llms-primer)
 ### [Generative Agents](https://github.com/joonspk-research/generative_agents)
-### [Ilya + Jensen](https://youtu.be/Ckz8XA2hW84)
+### [Ilya + Jensen](https://blogs.nvidia.com/blog/sutskever-openai-gtc/)
 ### [Foundation Models and the next era of AI - MSR](https://www.youtube.com/watch?v=HQI6O5DlyFc)
 ### [From System 1 to System 2 Deep Learning](https://www.youtube.com/watch?v=T3sxeTgT4qc)
 ### [The Business of AI](https://youtu.be/knHW-p31R0c)
@@ -80,7 +79,6 @@
 
 ## Tutorials
 ### [How to Build an AI Document Chatbot in 10 Minutes](https://www.youtube.com/watch?v=riXpu1tHzl0)
-### [How to research the web with Perplexity AI](https://www.bensbites.com/tutorial/how-to-research-the-web-with-perplexity-ai)
 ### [Everything about Multimodal AI in 12 mins](https://x.com/mervenoyann/status/1801588393383428430)
 ### [How to build the world's fastest voice AI Bot](https://x.com/kwindla/status/1806129490411900940)
 ### [AI Agents using GPT Builder + Zapier](https://x.com/rowancheung/status/1724436285983469857)
