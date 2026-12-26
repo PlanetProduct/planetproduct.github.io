@@ -4,6 +4,7 @@
 ### [AI Crash Course](https://github.com/henrythe9th/AI-Crash-Course)
 ### [There's an AI for that](https://theresanaiforthat.com)
 ### [LLM Visualization](https://bbycroft.net/llm)
+### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
 ### [Prompt Concierge](https://github.com/ntropy-network/prompt-concierge)
 
 ## Governance, Risk & Compliance
@@ -96,3 +97,8 @@
 ### [MCP](https://modelcontextprotocol.io/)
 ### [Agentic AI Foundation](https://aaif.io/)
 ### [OpenIntent](https://openintent.ai/)
+
+## Market Maps
+### [a16z Market Map](https://twitter.com/omooretweets/status/1760000618557735289)
+### [Menlo VC Agents Marketmap](https://x.com/chiefaioffice/status/1839372546094850543)
+### [AI Agent Marketmaps](https://x.com/chiefaioffice/status/1816192414911959175)

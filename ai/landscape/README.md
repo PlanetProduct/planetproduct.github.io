@@ -74,9 +74,7 @@
 ### [HF Assistants](https://huggingface.co/chat/assistants)
 #### [Chatbot for any GitHub repo](https://x.com/satvikps/status/1817672316077154320)
 ### [Google Vertex AI](https://cloud.google.com/products/agent-builder)
-### [Menlo VC Agents Marketmap](https://x.com/chiefaioffice/status/1839372546094850543)
 ### [Coze](https://www.coze.com)
-### [AI Agent Marketmaps](https://x.com/chiefaioffice/status/1816192414911959175)
 ### [Google Astra](https://deepmind.google/technologies/project-astra/)
 ### [Mistral Agents](https://mistral.ai/news/build-tweak-repeat/)
 ### [Google Agentspace](https://cloud.google.com/products/agentspace)
@@ -395,5 +393,3 @@
 ### [Ghostbusters](https://github.com/alanagoyal/ghostbusters)
 
 ## Other
-### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
-### [a16z Market Map](https://twitter.com/omooretweets/status/1760000618557735289)
