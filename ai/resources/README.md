@@ -77,6 +77,7 @@
 ### [ProductLaunch GPT](https://chatgpt.com/g/g-BCVjDebQU-productlaunch-gpt)
 ### [User Persona Generator](https://founderpal.ai/user-persona-generator)
 ### [Loomos](https://www.loomos.co)
+### [Vibe Prototyping for PMs](https://gamma.app/docs/Vibe-Prototyping-for-PMs-Public-Aug-2025-rvyvzgeeuexvtze?mode=doc)
 
 ## Tutorials
 ### [How to Build an AI Document Chatbot in 10 Minutes](https://www.youtube.com/watch?v=riXpu1tHzl0)
