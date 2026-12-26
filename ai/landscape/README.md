@@ -205,8 +205,6 @@
 #### [Infinite Bookshelf](https://github.com/Bklieger/infinite-bookshelf)
 ### Design
 #### [Microsoft Designer](https://designer.microsoft.com)
-#### Canva Magic AI (link to come)
-#### Miro AI (BETA) (link to come)
 #### [Beautiful.ai](https://www.beautiful.ai)
 #### [uizard](https://uizard.io)
 #### [Google Stitch](https://stitch.google.com/)
@@ -238,7 +236,6 @@
 #### [ComfyUI](https://comfy.org/)
 #### [Tattoos AI](https://www.tattoosai.com/)
 ### Video
-#### NeRF #RabbitHole (link to come)
 #### [nVidia Text 2 Video](https://research.nvidia.com/labs/toronto-ai/VideoLDM/)
 #### [one-click deepfake (face swap)](https://github.com/s0md3v/roop)
 #### [FaceFusion](https://github.com/facefusion/facefusion)
@@ -268,7 +265,8 @@
 #### [Google Flow Music](https://www.flowmusic.app/)
 #### [Dance Diffusion](https://colab.research.google.com/github/Harmonai-org/sample-generator/blob/main/Dance_Diffusion.ipynb)
 #### [OpenAI Jukebox](https://openai.com/research/jukebox)
-#### [Googe MusicLM](https://aitestkitchen.withgoogle.com)
+#### [Google MusicLM - Discontinued](https://aitestkitchen.withgoogle.com)
+#### [Google Lyria](https://deepmind.google/models/lyria/)
 #### [Meta MusicGen](https://huggingface.co/spaces/facebook/MusicGen)
 #### [StableAudio](https://stableaudio.com)
 #### [StockMusic](https://www.stockmusic.app)
