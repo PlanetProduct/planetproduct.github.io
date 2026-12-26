@@ -7,7 +7,7 @@
   move ITEM --to LIST [--under "A > B"] [--from LIST] [--new-category] [--first | --after ITEM]
   order ITEM (--first | --last | --after ITEM) [--from LIST]     new position in the same list
   remove ITEM [--from LIST] [--with-children]
-  rename ITEM --text T [--from LIST] [--no-link]   new text for an entry; --no-link also takes its link off
+  rename ITEM [--text T] [--url U | --no-link] [--from LIST]     new text or link for an entry, or take its link off
   recheck [LIST...]                             open every link (default: all lists) and report the ones that look dead, moved or unclear
   start | diff | publish -m MESSAGE
   test [--live]                                 check all six pages (publish checks only the ones that changed)
@@ -121,7 +121,7 @@ def fetch(url):
     code, _, final = end.partition(' ')
     err = r.stderr.decode('utf-8', 'replace').strip().split('\n')[-1]
     return int(code or 0), final or url, body[:400000], err
-CLOSED = re.compile(r"(?:is|are|been|has|will|we're|we are|was)\s+(?:now\s+|officially\s+|be\s+)?(?:shut(?:ting)?\s+down|discontinued|sunset(?:ting|ted)?|winding\s+down|no\s+longer\s+available|closing\s+down)"
+CLOSED = re.compile(r"(?:is|are|been|has|will|we're|we are|was)\s+(?:now\s+|officially\s+|be\s+)?(?:shut(?:ting)?\s+down|turned\s+down|discontinued|sunset(?:ting|ted)?|winding\s+down|no\s+longer\s+available|closing\s+down)"
     r"|domain\s+(?:name\s+)?(?:is|may\s+be)\s+for\s+sale|buy\s+this\s+domain|parked\s+(?:free|domain)|end\s+of\s+life|this\s+repository\s+(?:was|has\s+been)\s+archived", re.I)
 def site(url): return '.'.join(norm(url).split('/')[0].split('?')[0].split(':')[0].split('.')[-2:])
 def verify(url):
@@ -234,9 +234,13 @@ def order(a):
     except SystemExit: write(n, before); raise
     print(f'reordered in {n}: {h["text"]}')
 def rename(a):
-    n, h = one(a.what, a.source and lname(a.source)); lines = read(n); text = label(a.text)
-    lines[h['line']] = '#' * h['level'] + ' ' + (f'[{text}]({h["url"]})' if h['url'] and not a.no_link else text)
-    write(n, lines); print(f'renamed in {n}: {h["text"]} -> {text}' + (' (link taken off)' if h['url'] and a.no_link else ''))
+    n, h = one(a.what, a.source and lname(a.source)); lines = read(n)
+    if not (a.text or a.url or a.no_link): die('give --text, --url or --no-link')
+    text = label(a.text) if a.text else h['text']; url = None if a.no_link else clean(a.url) if a.url else h['url']
+    same = [(m, x) for m, x in find(url) if (m, x['line']) != (n, h['line'])] if a.url else []
+    if same: die(f'already listed: {same[0][0]}: {same[0][1]["text"]}')
+    lines[h['line']] = '#' * h['level'] + ' ' + (f'[{text}]({url})' if url else text)
+    write(n, lines); print(f'changed in {n}: {h["text"]} {h["url"] or ""} -> {text} {url or "(no link)"}')
 def remove(a):
     n, h = one(a.what, a.source and lname(a.source)); kids = [x for x in heads(read(n)) if h['line'] < x['line'] < h['end']]
     if kids and not a.with_children: die(f'"{h["text"]}" has {len(kids)} entries under it: ' + '; '.join(k['text'] for k in kids[:8]) + ('; ...' if len(kids) > 8 else '') + '. Add --with-children to remove them too')
@@ -352,7 +356,8 @@ def main():
     x = s.add_parser('move'); x.add_argument('what'); x.add_argument('--to', required=True); x.add_argument('--under'); x.add_argument('--from', dest='source'); x.add_argument('--new-category', action='store_true'); place(x)
     x = s.add_parser('order'); x.add_argument('what'); x.add_argument('--from', dest='source'); place(x, True).add_argument('--last', action='store_true')
     x = s.add_parser('remove'); x.add_argument('what'); x.add_argument('--from', dest='source'); x.add_argument('--with-children', action='store_true')
-    x = s.add_parser('rename'); x.add_argument('what'); x.add_argument('--text', required=True); x.add_argument('--from', dest='source'); x.add_argument('--no-link', action='store_true')
+    x = s.add_parser('rename'); x.add_argument('what'); x.add_argument('--text'); x.add_argument('--from', dest='source')
+    g = x.add_mutually_exclusive_group(); g.add_argument('--url'); g.add_argument('--no-link', action='store_true')
     s.add_parser('recheck').add_argument('lists', nargs='*')
     s.add_parser('start'); s.add_parser('diff'); s.add_parser('test').add_argument('--live', action='store_true')
     s.add_parser('publish').add_argument('-m', dest='message', required=True)

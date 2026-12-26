@@ -62,7 +62,8 @@ To undo a batch, once Kartik asks: `git revert` its commit and push.
 For "recheck" or "verify", with a list or for all of them: `recheck [LIST...]` opens every link (all lists take about 75 seconds) and changes nothing.
 Its report is a lead, not a verdict. Look into each one before proposing anything:
 - **Dead or shut down:** a missing page doesn't mean the product is gone. Read the page, try the product's home page, and search the web once. If it's
-  gone, propose adding " - Discontinued" to its name with `rename`. If it only moved, propose the new link instead.
+  gone, propose adding " - Discontinued" to its name with `rename`. If it only moved, propose the new link instead
+  (`rename ... --url`).
 - **On another site:** usually a new name or owner, so propose the new link or name. If the address now belongs to something unrelated (betting, ads,
   a domain for sale), put it first in your answer and propose `rename ... --no-link`, so nobody is sent there.
 - **Could not tell:** list the names. Never mark these as discontinued without other evidence. An archived GitHub repo still works; don't mark it.
