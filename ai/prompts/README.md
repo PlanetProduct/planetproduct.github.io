@@ -2,13 +2,8 @@
 
 ## Prompt Libraries
 
-### [Anthropic Prompt Library](https://docs.anthropic.com/en/resources/prompt-library/library)
-Optimized prompts for a breadth of business and personal tasks
-
 ### [God of Prompt](https://www.godofprompt.ai/prompt-library)
 AI prompts for ChatGPT & Midjourney designed to supercharge your business and boost your productivity
-
-### [Google Gemini Prompt Gallery](https://ai.google.dev/gemini-api/prompts)
 
 ### [ChatGPT Prompt Packs for Any Role](https://academy.openai.com/public/resources/chatgpt-for-any-role)
 Learn use cases and prompts for any role
@@ -53,6 +48,11 @@ Sets roles and a goal, then tracks progress in a checklist
 ```text
 I am <role>. I want to <goal>. You will <play role / give support in this way>. Start a plan.md with a checklist of things we need to do, and check them off as we go.
 ```
+
+### [Claude Prompting Best Practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices)
+Anthropic's guide to writing effective prompts for Claude
+
+### [Gemini Prompt Design Strategies](https://aistudio.google.com/docs/prompting-strategies)
 
 ## Image Generation
 
