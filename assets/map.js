@@ -4,6 +4,7 @@
   const mapEl = document.getElementById('map'), listEl = document.getElementById('list'), names = sections.split(' ');
   const { Transformer, Markmap, deriveOptions } = window.markmap;
   const t = new Transformer();
+  t.md.options.highlight = null; // MarkMap's own highlighter drops <placeholders> from ``` blocks; without it they are shown as typed
   t.md.renderer.rules.link_open = (tokens, i, o, env, self) => {
     if (/^https?:/.test(tokens[i].attrGet('href'))) { tokens[i].attrSet('target', '_blank'); tokens[i].attrSet('rel', 'noopener'); }
     return self.renderToken(tokens, i, o);

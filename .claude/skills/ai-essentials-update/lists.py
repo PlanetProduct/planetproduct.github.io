@@ -227,8 +227,17 @@ def browser():
         glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium_headless_shell-*/*/*shell*')), reverse=True)
     c += ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', shutil.which('google-chrome') or '', shutil.which('chromium') or '']
     return next((x for x in c if x and os.path.isfile(x) and os.access(x, os.X_OK)), None)
+def blocks(lines):
+    """The copyable texts: what's inside each ``` block."""
+    out, cur = [], None
+    for l in lines:
+        if l.startswith('```'):
+            if cur is not None: out.append('\n'.join(cur).strip()); cur = None
+            else: cur = []
+        elif cur is not None: cur.append(l)
+    return out
 def test(live=False, only=None):
-    """Open the pages in a headless browser, all at once, and check that the map and the full list appear. Default: every page."""
+    """Open the pages in a headless browser, all at once, and check that the map, the full list and the exact copyable texts appear. Default: every page."""
     exe, node = browser(), shutil.which('node')
     if not exe or not node: print('SKIPPED page test: needs Node 22+ and Chrome or Playwright'); return True
     srv = None; base = SITE + '/'
@@ -237,8 +246,9 @@ def test(live=False, only=None):
             def log_message(self, *a): pass
         srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
         threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f'http://127.0.0.1:{srv.server_port}/'
-    want = {f'ai/{n}/': len(heads(read(n))) for n in LISTS}; total = sum(want.values())
-    want = {f'ai/{n}/': want[f'ai/{n}/'] for n in only or LISTS}; want['ai/'] = total
+    every = {n: dict(count=len(heads(read(n))), blocks=blocks(read(n))) for n in LISTS}
+    want = {f'ai/{n}/': every[n] for n in only or LISTS}
+    want['ai/'] = dict(count=sum(x['count'] for x in every.values()), blocks=[b for x in every.values() for b in x['blocks']])
     prof = tempfile.mkdtemp()
     b = subprocess.Popen([exe, '--headless', '--remote-debugging-port=0', f'--user-data-dir={prof}', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
