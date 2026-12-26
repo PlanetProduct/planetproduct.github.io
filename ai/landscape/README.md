@@ -107,6 +107,8 @@
 ### Harnesses
 #### [OpenClaw](https://openclaw.ai/)
 #### [Paperclip](https://paperclip.ing/)
+#### [gstack](https://github.com/garrytan/gstack)
+##### [Related post](https://x.com/0xburdete/status/2133233238004957316)
 #### [Hermes](https://hermes-agent.nousresearch.com/)
 #### [Openworker](https://openworker.com/)
 #### [MyClaw](https://myclaw.ai/)
