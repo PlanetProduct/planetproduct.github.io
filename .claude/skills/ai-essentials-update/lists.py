@@ -3,12 +3,17 @@
 
   look URL...                                   title, status and existing matches for each link
   categories LIST                               the headings items can go under
-  add LIST --text T [--url U] [--under "A > B"] [--note N] [--body-file F] [--new-category]
-  move TEXT_OR_URL --to LIST [--under "A > B"] [--from LIST]
-  remove TEXT_OR_URL [--from LIST] [--with-children]
-  start | diff | test [--live] | publish -m MESSAGE
+  add LIST --text T [--url U] [--under "A > B"] [--note N] [--body-file F] [--new-category] [--first | --after ITEM]
+  move ITEM --to LIST [--under "A > B"] [--from LIST] [--new-category] [--first | --after ITEM]
+  order ITEM (--first | --last | --after ITEM) [--from LIST]     new position in the same list
+  remove ITEM [--from LIST] [--with-children]
+  start | diff | publish -m MESSAGE
+  test [--live]                                 check all six pages (publish checks only the ones that changed)
+
+ITEM is an entry's text or link. New entries go last in their category unless --first or --after says otherwise.
+One publish updates one list; moving an entry also changes the list it leaves.
 """
-import argparse, functools, glob, html, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
+import argparse, difflib, functools, glob, html, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
 import urllib.error, urllib.request
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
@@ -129,14 +134,21 @@ def look(url):
     return r
 
 
-def insert(n, block, under, create=False):
-    lines = read(n); p = parent(n, lines, under, create); depth = p['level'] + 1; old = len(re.match(r'#+', block[0])[0])
+def insert(n, block, under, create=False, first=False, after=None):
+    lines = read(n)
+    if after:
+        if under: die('use --under or --after, not both')
+        p = one(after, n)[1]; depth = p['level']
+    else: p = parent(n, lines, under, create); depth = p['level'] + 1
+    old = len(re.match(r'#+', block[0])[0])
     code, out = False, []
     for l in block:
         if l.startswith('```'): code = not code
         m = None if code else re.match(r'(#+)( .*)', l)
         if m and len(m[1]) + depth - old > 6: die('that is nested too deep (6 levels at most); choose a higher category')
         out.append('#' * (len(m[1]) + depth - old) + m[2] if m else l)
+    kids = [h['line'] for h in heads(lines) if p['line'] < h['line'] < p['end']]
+    if first and kids: lines[kids[0]:kids[0]] = out; return write(n, lines)
     end = p['end']
     while end > 0 and not lines[end - 1].strip(): end -= 1
     gap = [] if end >= p['end'] else ['']
@@ -154,18 +166,25 @@ def add(a):
         body = open(a.body_file, encoding='utf-8').read().strip('\n')
         if not body.strip() or '```' in body: die('the text is empty or contains ```')
         block += ['', '```text', *body.split('\n'), '```']
-    insert(n, block, a.under, a.new_category); print(f'added to {n}: {text}')
+    insert(n, block, a.under, a.new_category, a.first, a.after); print(f'added to {n}: {text}')
 def cut(n, h):
     lines = read(n); block = lines[h['line']:h['end']]; del lines[h['line']:h['end']]
     while block and not block[-1].strip(): block.pop()
     write(n, lines); return block
 def move(a):
     n, h = one(a.what, a.source and lname(a.source)); to = lname(a.to); before = {x: read(x) for x in {n, to}}
-    try: insert(to, cut(n, h), a.under, a.new_category)
+    try: insert(to, cut(n, h), a.under, a.new_category, a.first, a.after)
     except SystemExit:
         for x, l in before.items(): write(x, l)
         raise
     print(f'moved {h["text"]}: {n} -> {to}')
+def order(a):
+    n, h = one(a.what, a.source and lname(a.source)); before = read(n); up, level = [], h['level']
+    for x in reversed([x for x in heads(before) if x['line'] < h['line']]):
+        if x['level'] < level: up.insert(0, x['text']); level = x['level']
+    try: insert(n, cut(n, h), None if a.after else ' > '.join(up[1:]), first=a.first, after=a.after)
+    except SystemExit: write(n, before); raise
+    print(f'reordered in {n}: {h["text"]}')
 def remove(a):
     n, h = one(a.what, a.source and lname(a.source)); kids = [x for x in heads(read(n)) if h['line'] < x['line'] < h['end']]
     if kids and not a.with_children: die(f'"{h["text"]}" has {len(kids)} entries under it: ' + '; '.join(k['text'] for k in kids[:8]) + ('; ...' if len(kids) > 8 else '') + '. Add --with-children to remove them too')
@@ -176,19 +195,25 @@ def entries(text): return [(h['text'], h['url']) for h in heads(text.rstrip('\n'
 def diff():
     """What changed since the last publish, and anything that looks wrong."""
     from collections import Counter
-    problems, changed, seen = [], False, {}
+    problems, changed, seen, gained, lost = [], [], {}, {}, {}
     for n in LISTS:
         new = '\n'.join(read(n)); old = git('show', f'HEAD:ai/{n}/README.md').rstrip('\n')
         a, b = Counter(entries(old)), Counter(entries(new))
         for sign, c in (('-', a - b), ('+', b - a)):
             for (t, u), k in c.items(): print(f'{sign} {n}: {t}' + (f'  {u}' if u else '') + (f'  (x{k})' if k > 1 else ''))
-        changed |= old != new
-        if old != new and a == b: print(f'~ {n}: order or text changed')
+        if old != new: changed.append(n); gained[n], lost[n] = b - a, a - b
+        was, now = ([t for t, u in entries(x) if (t, u) in a and (t, u) in b] for x in (old, new))
+        if was != now and sorted(was) == sorted(now):
+            print(f'~ {n}: new order'); print('\n'.join('    ' + l for l in list(difflib.unified_diff(was, now, n=1, lineterm=''))[2:]))
+        elif old != new and a == b: print(f'~ {n}: text changed')
         if new.count('\n```') % 2 or sum(h['level'] == 1 for h in heads(new.split('\n'))) != 1: problems.append(f'{n}: broken ``` block or title')
         for t, u in b - a:
             if u and not re.match(r'https?://', u): problems.append(f'{n}: {t} has a bad link')
         for t, u in b:
             if u: seen.setdefault(norm(u), []).append(f'{n}: {t}' + (' *' if (t, u) in b - a else ''))
+    into = [n for n in changed if gained[n]]
+    if len(changed) > 1 and not (len(into) == 1 and all(lost[n] and not lost[n] - gained[into[0]] for n in changed if n != into[0])):
+        problems.append('more than one list changed (' + ', '.join(changed) + '); only moving entries into one list may do that')
     problems += ['listed twice: ' + ' / '.join(v) for v in seen.values() if len(v) > 1 and any(x.endswith('*') for x in v)]
     other = [l[3:] for l in git('status', '--porcelain', '--untracked-files=all').splitlines() if l[3:] not in {f'ai/{n}/README.md' for n in LISTS}]
     if other: problems.append('other files changed: ' + ', '.join(other))
@@ -202,8 +227,8 @@ def browser():
         glob.glob(os.path.expanduser('~/.cache/ms-playwright/chromium_headless_shell-*/*/*shell*')), reverse=True)
     c += ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', shutil.which('google-chrome') or '', shutil.which('chromium') or '']
     return next((x for x in c if x and os.path.isfile(x) and os.access(x, os.X_OK)), None)
-def test(live=False):
-    """Open every page in a headless browser and check that the map and the full list appear."""
+def test(live=False, only=None):
+    """Open the pages in a headless browser, all at once, and check that the map and the full list appear. Default: every page."""
     exe, node = browser(), shutil.which('node')
     if not exe or not node: print('SKIPPED page test: needs Node 22+ and Chrome or Playwright'); return True
     srv = None; base = SITE + '/'
@@ -212,7 +237,8 @@ def test(live=False):
             def log_message(self, *a): pass
         srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=ROOT))
         threading.Thread(target=srv.serve_forever, daemon=True).start(); base = f'http://127.0.0.1:{srv.server_port}/'
-    want = {f'ai/{n}/': len(heads(read(n))) for n in LISTS}; want['ai/'] = sum(want.values())
+    want = {f'ai/{n}/': len(heads(read(n))) for n in LISTS}; total = sum(want.values())
+    want = {f'ai/{n}/': want[f'ai/{n}/'] for n in only or LISTS}; want['ai/'] = total
     prof = tempfile.mkdtemp()
     b = subprocess.Popen([exe, '--headless', '--remote-debugging-port=0', f'--user-data-dir={prof}', 'about:blank'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
@@ -234,32 +260,35 @@ def publish(a):
     if git('branch', '--show-current').strip() != 'main': die('not on the main branch')
     changed, problems = diff()
     if not changed or problems: die('not published')
-    if not test(): die('page test failed; not published')
+    if not test(only=changed): die('page test failed; not published')
     git('fetch', '-q', 'origin')
     if git('rev-list', 'HEAD..origin/main').strip(): die('GitHub has newer changes; not published')
-    git('add', *[f'ai/{n}/README.md' for n in LISTS]); git('commit', '-q', '-m', a.message); git('push', '-q', 'origin', 'main')
+    git('add', *[f'ai/{n}/README.md' for n in changed]); git('commit', '-q', '-m', a.message); git('push', '-q', 'origin', 'main')
     print('pushed ' + git('log', '-1', '--format=%h %s').strip())
     def is_live(n):
         try:
             with urllib.request.urlopen(f'{SITE}/ai/{n}/README.md?{time.time()}', timeout=10) as f: return f.read() == open(path(n), 'rb').read()
         except Exception: return False
-    todo = set(LISTS)
-    for _ in range(40):
+    todo = set(changed)
+    for _ in range(80):
         todo = {n for n in todo if not is_live(n)}
         if not todo: break
-        time.sleep(6)
+        time.sleep(3)
     if todo: die('pushed, but not live after 4 minutes: ' + ', '.join(sorted(todo)))
-    if not test(live=True): die('live, but the live page test failed')
+    if not test(live=True, only=changed): die('live, but the live page test failed')
     print(f'live and checked: {SITE}/ai/')
 
 
+def place(x, required=False):
+    g = x.add_mutually_exclusive_group(required=required); g.add_argument('--first', action='store_true'); g.add_argument('--after'); return g
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); s = p.add_subparsers(dest='cmd', required=True)
     s.add_parser('look').add_argument('urls', nargs='+'); s.add_parser('categories').add_argument('list')
     x = s.add_parser('add'); x.add_argument('list'); x.add_argument('--text', required=True)
     for o in ('--url', '--under', '--note', '--body-file'): x.add_argument(o)
-    x.add_argument('--new-category', action='store_true')
-    x = s.add_parser('move'); x.add_argument('what'); x.add_argument('--to', required=True); x.add_argument('--under'); x.add_argument('--from', dest='source'); x.add_argument('--new-category', action='store_true')
+    x.add_argument('--new-category', action='store_true'); place(x)
+    x = s.add_parser('move'); x.add_argument('what'); x.add_argument('--to', required=True); x.add_argument('--under'); x.add_argument('--from', dest='source'); x.add_argument('--new-category', action='store_true'); place(x)
+    x = s.add_parser('order'); x.add_argument('what'); x.add_argument('--from', dest='source'); place(x, True).add_argument('--last', action='store_true')
     x = s.add_parser('remove'); x.add_argument('what'); x.add_argument('--from', dest='source'); x.add_argument('--with-children', action='store_true')
     s.add_parser('start'); s.add_parser('diff'); s.add_parser('test').add_argument('--live', action='store_true')
     s.add_parser('publish').add_argument('-m', dest='message', required=True)
@@ -274,7 +303,7 @@ def main():
     elif a.cmd == 'diff': sys.exit(1 if diff()[1] else 0)
     elif a.cmd == 'test': sys.exit(0 if test(a.live) else 1)
     elif a.cmd == 'start': start()
-    else: {'add': add, 'move': move, 'remove': remove, 'publish': publish}[a.cmd](a)
+    else: {'add': add, 'move': move, 'order': order, 'remove': remove, 'publish': publish}[a.cmd](a)
 
 
 if __name__ == '__main__': main()
