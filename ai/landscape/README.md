@@ -23,7 +23,6 @@
 ### [Google Labs](https://labs.withgoogle.com)
 ### [Google Gemini](https://gemini.google.com/)
 ### [DeepSeek](https://www.deepseek.com)
-### [Manus](https://manus.im/)
 ### [Bench](https://bench.io/)
 ### Tools
 #### Vector DBs
@@ -54,6 +53,37 @@
 #### [Open WebUI](https://openwebui.com/?sort=hot)
 #### [MiniMax H3 inference engine](https://github.com/antirez/h3.c)
 #### [OffGrid AI](https://getoffgridai.co/)
+
+## Agents
+### [AgentGPT](https://agentgpt.reworkd.ai)
+### [OpenCopilot](https://github.com/openchatai/OpenCopilot)
+### [LaVague](https://github.com/lavague-ai/LaVague)
+### [Payman](https://www.paymanai.com)
+### [AWS Labs Multi Agent Orchestrator](https://github.com/awslabs/multi-agent-orchestrator)
+#### [Related post](https://x.com/0xTyllen/status/1779972538745106446)
+### [HF Agentic RAG and more](https://x.com/mervenoyann/status/1810291532408221900)
+### [HF Assistants](https://huggingface.co/chat/assistants)
+#### [Chatbot for any GitHub repo](https://x.com/satvikps/status/1817672316077154320)
+### [Google Vertex AI](https://cloud.google.com/products/agent-builder)
+### [Menlo VC Agents Marketmap](https://x.com/chiefaioffice/status/1839372546094850543)
+### [Coze](https://www.coze.com)
+### [AI Agent Marketmaps](https://x.com/chiefaioffice/status/1816192414911959175)
+### [Google Astra](https://deepmind.google/technologies/project-astra/)
+### [Mistral Agents](https://mistral.ai/news/build-tweak-repeat/)
+### [Google Agentspace](https://cloud.google.com/products/agentspace)
+### [Glean](https://www.glean.com/)
+### Multi-Agents
+#### [Autogen Magentic One](https://github.com/microsoft/autogen/tree/main/python/packages/autogen-magentic-one)
+#### [KanBots](https://www.kanbots.dev/)
+### Harnesses
+#### [OpenClaw](https://openclaw.ai/)
+#### [Paperclip](https://paperclip.ing/)
+#### [gstack](https://github.com/garrytan/gstack)
+##### [Related post](https://x.com/0xburdete/status/2133233238004957316)
+#### [Hermes](https://hermes-agent.nousresearch.com/)
+#### [Openworker](https://openworker.com/)
+#### [MyClaw](https://myclaw.ai/)
+#### [Manus](https://manus.im/)
 
 ## Productivity
 ### a16z Market Map
@@ -104,14 +134,6 @@
 #### [Cora](https://cora.computer/)
 #### [Perplexity Email Assistant](https://www.perplexity.ai/assistant)
 #### [Canary](https://canarymail.io/)
-### Harnesses
-#### [OpenClaw](https://openclaw.ai/)
-#### [Paperclip](https://paperclip.ing/)
-#### [gstack](https://github.com/garrytan/gstack)
-##### [Related post](https://x.com/0xburdete/status/2133233238004957316)
-#### [Hermes](https://hermes-agent.nousresearch.com/)
-#### [Openworker](https://openworker.com/)
-#### [MyClaw](https://myclaw.ai/)
 
 ## Collaboration
 ### [Bubbles ChatGPT](https://usebubbles.com/chatgpt)
@@ -142,27 +164,6 @@
 ###### [Daydream](https://daydream.co)
 ###### [Howie](https://howie.com/)
 ###### [Ambient](https://www.ambient.us/)
-### Agents
-#### [AgentGPT](https://agentgpt.reworkd.ai)
-#### [OpenCopilot](https://github.com/openchatai/OpenCopilot)
-#### [LaVague](https://github.com/lavague-ai/LaVague)
-#### [Payman](https://www.paymanai.com)
-#### [AWS Labs Multi Agent Orchestrator](https://github.com/awslabs/multi-agent-orchestrator)
-##### [Related post](https://x.com/0xTyllen/status/1779972538745106446)
-#### [HF Agentic RAG and more](https://x.com/mervenoyann/status/1810291532408221900)
-#### [HF Assistants](https://huggingface.co/chat/assistants)
-##### [Chatbot for any GitHub repo](https://x.com/satvikps/status/1817672316077154320)
-#### [Google Vertex AI](https://cloud.google.com/products/agent-builder)
-#### [Menlo VC Agents Marketmap](https://x.com/chiefaioffice/status/1839372546094850543)
-#### [Coze](https://www.coze.com)
-#### [AI Agent Marketmaps](https://x.com/chiefaioffice/status/1816192414911959175)
-#### [Google Astra](https://deepmind.google/technologies/project-astra/)
-#### [Mistral Agents](https://mistral.ai/news/build-tweak-repeat/)
-#### [Google Agentspace](https://cloud.google.com/products/agentspace)
-#### [Glean](https://www.glean.com/)
-### Multi-Agents
-#### [Autogen Magentic One](https://github.com/microsoft/autogen/tree/main/python/packages/autogen-magentic-one)
-#### [KanBots](https://www.kanbots.dev/)
 ### CharacterGen, Digital Twins
 #### [RealChar](https://realchar.ai)
 #### [Botify](https://botif.ai)
