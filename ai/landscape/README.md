@@ -18,6 +18,7 @@
 ##### [Related post](https://threadreaderapp.com/thread/1649798218992033793.html)
 #### [Code Interpreter](https://platform.openai.com/docs/assistants/tools/code-interpreter)
 ### [Microsoft 365 Copilot](https://copilot.microsoft.com)
+#### [Related post](https://blogs.microsoft.com/blog/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work/)
 ### [Pi](https://heypi.com/talk)
 ##### [Inflection.ai](https://inflection.ai/about)
 ### [Google Labs](https://labs.withgoogle.com)
@@ -53,6 +54,12 @@
 #### [Open WebUI](https://openwebui.com/?sort=hot)
 #### [MiniMax H3 inference engine](https://github.com/antirez/h3.c)
 #### [OffGrid AI](https://getoffgridai.co/)
+### OCR, Object Recognition
+#### Microsoft Florence-2
+##### [Related post](https://x.com/dylfreed/status/1803502158672761113)
+#### [Microsoft OmniParser](https://github.com/microsoft/OmniParser?tab=readme-ov-file)
+##### [Related post](https://x.com/sumanth_077/status/1893665895672627406)
+#### [YOLO](https://huggingface.co/Ultralytics/YOLOv8)
 
 ## Agents
 ### [AgentGPT](https://agentgpt.reworkd.ai)
@@ -85,27 +92,31 @@
 #### [MyClaw](https://myclaw.ai/)
 #### [Manus](https://manus.im/)
 
-## Productivity
+## Personal Productivity
 ### a16z Market Map
 #### [Related post](https://twitter.com/omooretweets/status/1760000618557735289)
 ### Search & Chatbots
 #### [Bing Chat](https://www.bing.com/chat)
 #### [YouTube to Chatbot](https://github.com/emmethalm/youtube-to-chatbot)
 #### [Epsilon](https://epsilon-ai.com)
-#### [Chatwith](https://chatwith.tools)
 #### [Metaphor](https://metaphor.systems)
 #### [CopilotKit](https://github.com/CopilotKit/CopilotKit)
-#### [Chatio](https://www.chatio.ai)
 #### [Threado](https://www.threado.com)
 #### [Chat to API](https://www.imprompt.ai)
-### Analytics & FinOps
-#### [ChartGPT](https://chartgpt.io)
-#### [LLM Report](https://llm.report)
+### Assistants
+#### [Sonero.ai](https://sonero.ai)
+#### [Before Sunset](https://www.beforesunset.ai)
+#### [Companion App](https://github.com/a16z-infra/companion-app)
+#### Essay Copilot
+##### [Related post](https://twitter.com/karpathy/status/1670871847683112960)
+#### [Poised](https://poised.com)
+#### [HeyData](https://heydata.org)
+#### [Martin](https://www.trymartin.com)
+#### [Jace](https://www.jace.ai/)
+#### [Mindy](https://mindy.com/product)
+#### [Cobot](https://cobot.co/)
+#### [Clicky](https://www.heyclicky.com/)
 #### [Milo](https://joinmilo.com)
-#### [ChartGenAI](https://einblick.ai)
-#### [BricksLLM](https://github.com/bricks-cloud/BricksLLM)
-#### [Galileo](https://www.rungalileo.io)
-#### [Berrijam](https://www.berrijam.com)
 ### 2nd Brain
 #### Apollo
 ##### [Related post](https://twitter.com/localghost/status/1658926492179394565)
@@ -135,60 +146,41 @@
 #### [Perplexity Email Assistant](https://www.perplexity.ai/assistant)
 #### [Canary](https://canarymail.io/)
 
-## Collaboration
+## Team Productivity
 ### [Bubbles ChatGPT](https://usebubbles.com/chatgpt)
-#### [Synthesia](https://www.synthesia.io)
-### [Atlassian Intelligence #Press](https://www.atlassian.com/software/artificial-intelligence)
+### [Atlassian Intelligence](https://www.atlassian.com/software/artificial-intelligence)
 ### [Sentient](https://trysentient.com)
 ### [Hebbia](https://www.hebbia.ai)
 #### [Related post](https://x.com/aleximm/status/1810323944899334292)
-#### [Otter AI](https://otter.ai)
-### Assistants
-#### [#Press](https://blogs.microsoft.com/blog/2023/03/16/introducing-microsoft-365-copilot-your-copilot-for-work/)
-#### [Sonero.ai](https://sonero.ai)
-#### [DailyBot](https://www.dailybot.com)
-#### [Before Sunset](https://www.beforesunset.ai)
-#### [Companion App](https://github.com/a16z-infra/companion-app)
-#### Essay Copilot
-##### [Related post](https://twitter.com/karpathy/status/1670871847683112960)
-#### [Poised](https://poised.com)
-#### [HeyData](https://heydata.org)
-#### [Martin](https://www.trymartin.com)
-#### [Fireflies](https://fireflies.ai)
-#### [Jace](https://www.jace.ai/)
-#### [Mindy](https://mindy.com/product)
-#### [Cobot](https://cobot.co/)
-#### [Clicky](https://www.heyclicky.com/)
-#### C-Suite, Executive
-###### [Fora](https://fora.day)
-###### [Daydream](https://daydream.co)
-###### [Howie](https://howie.com/)
-###### [Ambient](https://www.ambient.us/)
-### CharacterGen, Digital Twins
-#### [RealChar](https://realchar.ai)
-#### [Botify](https://botif.ai)
-#### [CoachVox](https://coachvox.ai)
-#### [Personal](https://www.personal.ai)
-#### [Pygmalion](https://pygmalion.chat)
-#### [Character.AI](https://character.ai/)
-#### [VASA-1](https://www.microsoft.com/en-us/research/project/vasa-1/)
-#### [Veggie AI](https://veggieai.net/)
-#### [Deepshot](https://deepshot.ai)
-#### [Loopy](https://loopyavatar.github.io)
-##### [Related post](https://x.com/minchoi/status/1833950134683795523)
-#### [Colossyan](https://www.colossyan.com)
-#### [Delphi](https://www.delphi.ai)
-##### [LennyBot](https://x.com/lennysan/status/1848400301289611273)
-#### [Replika](https://replika.com/)
-#### [SuperMe.ai](https://superme.ai/)
-#### [ToughTongue](https://app.toughtongueai.com/)
-### OCR, Object Recognition
-#### Microsoft Florence-2
-##### [Related post](https://x.com/dylfreed/status/1803502158672761113)
-#### [Microsoft OmniParser](https://github.com/microsoft/OmniParser?tab=readme-ov-file)
-##### [Related post](https://x.com/sumanth_077/status/1893665895672627406)
-### [Google Gemini Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/)
+### [Otter AI](https://otter.ai)
+### [DailyBot](https://www.dailybot.com)
+### [Fireflies](https://fireflies.ai)
 ### [Clips](https://clips.agent-native.com/)
+### [Gong](https://www.gong.io)
+### [SolveIntelligence](https://www.solveintelligence.com/)
+### C-Suite, Executive
+#### [Fora](https://fora.day)
+#### [Daydream](https://daydream.co)
+#### [Howie](https://howie.com/)
+#### [Ambient](https://www.ambient.us/)
+### Analytics & FinOps
+#### [ChartGPT](https://chartgpt.io)
+#### [LLM Report](https://llm.report)
+#### [ChartGenAI](https://einblick.ai)
+#### [BricksLLM](https://github.com/bricks-cloud/BricksLLM)
+#### [Galileo](https://www.rungalileo.io)
+#### [Berrijam](https://www.berrijam.com)
+### CX
+#### [Decagon](https://decagon.ai/)
+#### [Fin](https://fin.ai)
+#### [Sierra](https://sierra.ai/)
+#### [Chatwith](https://chatwith.tools)
+#### [Chatio](https://www.chatio.ai)
+### Hiring, Recruitment
+#### [Metaview](https://www.metaview.ai)
+#### [Paradox](https://www.paradox.ai)
+#### [Superinterviews](https://superinterviews.com/)
+#### [ResumeGPT](https://chat.openai.com/g/g-GmR1b59gD-resumegpt)
 
 ## Learning & Development
 ### [Hugging Face](https://huggingface.co)
@@ -274,6 +266,7 @@
 ##### [Related post](https://x.com/ehuanglu/status/1894800019804574033)
 #### [Kling](https://klingai.com)
 #### [Hyperframes](https://www.hyperframes.dev/)
+#### [Synthesia](https://www.synthesia.io)
 ### Music
 #### [Riffusion](https://www.riffusion.com)
 #### [Dance Diffusion](https://colab.research.google.com/github/Harmonai-org/sample-generator/blob/main/Dance_Diffusion.ipynb)
@@ -308,6 +301,7 @@
 #### [ElevenLabs](https://elevenlabs.io/conversational-ai)
 #### [Sesame](https://www.sesame.com/)
 ##### [Related post](https://x.com/jowettbrendan/status/1903765078509551853)
+#### [Google Gemini Live Translate](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-3-5-translate/)
 ### Coding, Vibe Coding
 #### [GitHub Copilot](https://github.com/features/copilot)
 #### [Durable](https://durable.co)
@@ -349,6 +343,24 @@
 ##### [Awesome MCP Security](https://github.com/Puliczek/awesome-mcp-security)
 ### Social Media
 #### [YouDistro](https://youdistro.com/)
+### CharacterGen, Digital Twins
+#### [RealChar](https://realchar.ai)
+#### [Botify](https://botif.ai)
+#### [CoachVox](https://coachvox.ai)
+#### [Personal](https://www.personal.ai)
+#### [Pygmalion](https://pygmalion.chat)
+#### [Character.AI](https://character.ai/)
+#### [VASA-1](https://www.microsoft.com/en-us/research/project/vasa-1/)
+#### [Veggie AI](https://veggieai.net/)
+#### [Deepshot](https://deepshot.ai)
+#### [Loopy](https://loopyavatar.github.io)
+##### [Related post](https://x.com/minchoi/status/1833950134683795523)
+#### [Colossyan](https://www.colossyan.com)
+#### [Delphi](https://www.delphi.ai)
+##### [LennyBot](https://x.com/lennysan/status/1848400301289611273)
+#### [Replika](https://replika.com/)
+#### [SuperMe.ai](https://superme.ai/)
+#### [ToughTongue](https://app.toughtongueai.com/)
 
 ## Health + Healthcare
 ### [Tidalflow](https://www.tidalflow.com)
@@ -365,30 +377,18 @@
 
 ## Simulation
 ### [Deaddit](https://github.com/CubicalBatch/deaddit)
-### [YOLO](https://huggingface.co/Ultralytics/YOLOv8)
 
 ## Social
 ### [Moltbook](https://www.moltbook.com/)
 ### [BirdClaw](https://birdclaw.sh/)
 
 ## Other
-### [SolveIntelligence](https://www.solveintelligence.com/)
-### [ResumeGPT](https://chat.openai.com/g/g-GmR1b59gD-resumegpt)
 ### [Tattoos AI](https://www.tattoosai.com/)
 ### [SQLr](https://t.co/abHsKzWYGW)
 #### [Related post](https://x.com/rishdotblog/status/1752329471867371659)
 ### [InceptionLabs.ai](https://www.inceptionlabs.ai/)
 ### [memvid](https://github.com/Olow304/memvid)
 ### [Souffle](https://www.souffle.today/)
-### CX
-#### [Decagon](https://decagon.ai/)
-#### [Fin](https://fin.ai)
-#### [Sierra](https://sierra.ai/)
-### [Gong //Revenue](https://www.gong.io)
-### Hiring, Recruitment
-#### [Metaview](https://www.metaview.ai)
-#### [Paradox](https://www.paradox.ai)
-#### [Superinterviews](https://superinterviews.com/)
 ### [Petals.dev](https://petals.dev)
 ### [LLM Tokenization Visualized as Emojis](https://t.co/pFQGZIAW1k)
 ### [Groq LPU](https://groq.com)
