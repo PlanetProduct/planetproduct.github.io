@@ -61,7 +61,7 @@
 
 ## Courses
 ### [Artificial Intelligence for Beginners - A Curriculum by Microsoft](https://microsoft.github.io/AI-For-Beginners/)
-### [Google Introduction to Generative AI](https://www.cloudskillsboost.google/journeys/118)
+### [Google Introduction to Generative AI](https://www.skills.google/paths/118)
 ### [An Open Course on LLMs, Led by Practitioners](https://hamel.dev/blog/posts/course/)
 ### [nVidia GenAI Courses](https://threadreaderapp.com/thread/1835896445943382276.html)
 ### [DeepLearning.ai](https://www.deeplearning.ai/)
@@ -73,7 +73,7 @@
 ### [Amazon AI Ready](https://www.aboutamazon.com/news/aws/aws-free-ai-skills-training-courses)
 ### [LennyBot](https://www.lennybot.com/)
 ### [FounderPal](https://founderpal.ai)
-### [ProductLaunch GPT](https://chat.openai.com/g/g-BCVjDebQU-productlaunch-gpt)
+### [ProductLaunch GPT](https://chatgpt.com/g/g-BCVjDebQU-productlaunch-gpt)
 ### [User Persona Generator](https://founderpal.ai/user-persona-generator)
 ### [Loomos](https://www.loomos.co)
 
