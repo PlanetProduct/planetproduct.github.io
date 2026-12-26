@@ -20,7 +20,7 @@ Maps are rendered with [markmap](https://github.com/markmap/markmap).
 
 ## Updating the lists
 
-`.claude/skills/ai-essentials-update/` is a [Claude Code](https://claude.com/claude-code) skill that adds, removes, moves and reorders entries: give it a link
+`.claude/skills/ai-essentials-update/` is a [Claude Code](https://claude.com/claude-code) skill that adds, removes, moves, reorders and rechecks entries: give it a link
 and a list, and it proposes the wording and category, then publishes once approved. `lists.py` in that folder also works on its own.
 Publishing needs write access to this repo.
 

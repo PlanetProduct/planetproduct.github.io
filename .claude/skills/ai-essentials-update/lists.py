@@ -7,6 +7,8 @@
   move ITEM --to LIST [--under "A > B"] [--from LIST] [--new-category] [--first | --after ITEM]
   order ITEM (--first | --last | --after ITEM) [--from LIST]     new position in the same list
   remove ITEM [--from LIST] [--with-children]
+  rename ITEM --text T [--from LIST] [--no-link]   new text for an entry; --no-link also takes its link off
+  recheck [LIST...]                             open every link (default: all lists) and report the ones that look dead, moved or unclear
   start | diff | publish -m MESSAGE
   test [--live]                                 check all six pages (publish checks only the ones that changed)
 
@@ -14,7 +16,7 @@ ITEM is an entry's text or link. New entries go last in their category unless --
 One publish updates one list; moving an entry also changes the list it leaves.
 """
 import argparse, difflib, functools, glob, html, http.server, json, os, re, shutil, subprocess, sys, tempfile, threading, time
-import urllib.error, urllib.request
+import urllib.request
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 HERE = os.path.dirname(os.path.realpath(__file__))
@@ -27,6 +29,7 @@ SPACED = {'prompts': 6, 'skills': 1}  # blank line before headings down to this 
 SHARED = {'github.com', 'x.com', 'twitter.com', 'linkedin.com', 'youtube.com', 'youtu.be', 'medium.com', 'reddit.com', 'substack.com',
           't.co', 'huggingface.co', 'google.com', 'docs.google.com', 'arxiv.org', 'microsoft.com', 'apps.apple.com', 'producthunt.com'}
 TRACKING = re.compile(r'^(utm_\w+|fbclid|gclid|igshid|mc_[ce]id|ref_src|ref_url)$', re.I)
+DEAD = ' - Discontinued'
 
 
 def die(msg): sys.exit('ERROR: ' + msg)
@@ -109,20 +112,65 @@ def one(q, only):
     return m[0]
 
 
+def fetch(url):
+    """(status, final address, start of the page). curl follows redirects that Python 3.9 doesn't. Status 0: no answer."""
+    r = subprocess.run(['curl', '-sSL', '--compressed', '--proto', '=http,https', '--proto-redir', '=http,https', '--max-redirs', '10', '--connect-timeout', '10', '--max-time', '25',
+        '-A', 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (compatible; link-check)', '-H', 'Accept: text/html,*/*',
+        '-w', '\n@@%{http_code} %{url_effective}', '--url', url], capture_output=True)
+    body, _, end = r.stdout.decode('utf-8', 'replace').rpartition('\n@@')
+    code, _, final = end.partition(' ')
+    err = r.stderr.decode('utf-8', 'replace').strip().split('\n')[-1]
+    return int(code or 0), final or url, body[:400000], err
+CLOSED = re.compile(r"(?:is|are|been|has|will|we're|we are|was)\s+(?:now\s+|officially\s+|be\s+)?(?:shut(?:ting)?\s+down|discontinued|sunset(?:ting|ted)?|winding\s+down|no\s+longer\s+available|closing\s+down)"
+    r"|domain\s+(?:name\s+)?(?:is|may\s+be)\s+for\s+sale|buy\s+this\s+domain|parked\s+(?:free|domain)|end\s+of\s+life|this\s+repository\s+(?:was|has\s+been)\s+archived", re.I)
+def site(url): return '.'.join(norm(url).split('/')[0].split('?')[0].split(':')[0].split('.')[-2:])
+def verify(url):
+    """One link's verdict: ok, dead, closing, moved or unclear, with the reason. Only 'dead' and 'closing' suggest a mark, after a look by a person."""
+    from urllib.parse import quote
+    host = norm(url).split('/')[0]; ask = url
+    if host in ('x.com', 'twitter.com') and '/status/' in url: ask = 'https://publish.x.com/oembed?omit_script=1&url=' + quote(re.sub('twitter.com', 'x.com', url), safe='')
+    elif host in ('youtube.com', 'youtu.be') and ('watch' in url or host == 'youtu.be'): ask = 'https://www.youtube.com/oembed?format=json&url=' + quote(url, safe='')
+    for wait in (0, 4, 10):
+        time.sleep(wait); code, final, body, err = fetch(ask)
+        if 200 <= code < 400 or code in (401, 403): break
+    if ask != url: return ('ok', '') if code in (200, 401, 403) else ('dead', f'post or video gone ({code})') if code in (400, 404) else ('unclear', f'{code} {err}'.strip())
+    if code in (404, 410): return 'dead', str(code)
+    if not code: return ('dead', 'no such domain') if 'resolve host' in err.lower() else ('unclear', err[:120])
+    if code >= 400: return 'unclear', f'{code} (blocked or temporary)'
+    text = re.sub(r'\s+', ' ', html.unescape(re.sub(r'(?is)<(script|style|noscript)\b.*?</\1>|<[^>]+>', ' ', body)))
+    m = CLOSED.search(text); title = re.search(r'(?is)<title[^>]*>(.*?)</title>', body); title = re.sub(r'\s+', ' ', html.unescape(title[1])).strip()[:80] if title else ''
+    if m: return 'closing', '...' + text[max(0, m.start() - 70):m.end() + 60].strip() + '...'
+    if site(final) != site(url) and host != 't.co': return 'moved', f'{final}  "{title}"'
+    return 'ok', ''
+def recheck(a):
+    from concurrent.futures import ThreadPoolExecutor
+    from collections import defaultdict
+    todo = [(n, h) for n in [lname(x) for x in a.lists] or LISTS for h in heads(read(n)) if h['url']]
+    locks = defaultdict(lambda: threading.Semaphore(4))  # at most 4 at a time per site
+    def run(u):
+        with locks[site(u)]: return verify(u)
+    urls = list(dict.fromkeys(h['url'] for _, h in todo))
+    for u in urls: locks[site(u)]
+    with ThreadPoolExecutor(24) as ex: found = dict(zip(urls, ex.map(run, urls)))
+    marked = lambda h: h['text'].endswith(DEAD)
+    for kind, title in (('dead', 'DEAD'), ('closing', 'MAY HAVE SHUT DOWN (read the page first)'), ('moved', 'NOW ON ANOTHER SITE (look: renamed, sold or hijacked?)'), ('unclear', 'COULD NOT TELL')):
+        rows = [(n, h) for n, h in todo if found[h['url']][0] == kind and not marked(h)]
+        if rows: print(f'\n{title}: {len(rows)}')
+        for n, h in rows: print(f'  {n} line {h["line"] + 1}: {h["text"]}  {h["url"]}  [{found[h["url"]][1]}]')
+    back = [(n, h) for n, h in todo if marked(h) and found[h['url']][0] == 'ok']
+    if back: print(f'\nMARKED AS DISCONTINUED BUT OPENS: {len(back)}'); [print(f'  {n}: {h["text"]}  {h["url"]}') for n, h in back]
+    print(f'\nchecked {len(urls)} links: ' + ', '.join(f'{sum(v[0] == k for v in found.values())} {k}' for k in ('ok', 'dead', 'closing', 'moved', 'unclear')))
 def look(url):
     url = clean(url); r = dict(url=url, status=None, title=None, description=None)
     try:
-        req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (compatible; link-check)', 'Accept': 'text/html,*/*'})
-        with urllib.request.urlopen(req, timeout=15) as f:
-            r['status'] = f.status
-            if norm(f.url) != norm(url): r['redirects_to'] = clean(f.url)
-            t = f.read(400000).decode('utf-8', 'replace')
+        r['status'], final, t, err = fetch(url)
+        if not r['status']: r['error'] = err[:150]
+        elif norm(final) != norm(url): r['redirects_to'] = clean(final)
         m = re.search(r'<title[^>]*>(.*?)</title>', t, re.S | re.I)
         r['title'] = re.sub(r'\s+', ' ', html.unescape(m[1])).strip()[:200] if m else None
         for tag in re.findall(r'<meta\b[^>]*>', t, re.I):
             c = re.search(r'content=(["\'])(.*?)\1', tag, re.S | re.I)
             if c and re.search(r'(name|property)=["\'](og:)?description["\']', tag, re.I): r['description'] = html.unescape(c[2]).strip()[:300]; break
-    except urllib.error.HTTPError as e: r['status'] = e.code
     except Exception as e: r['error'] = str(e)[:150]
     seen = {norm(u) for u in (url, r.get('redirects_to')) if u}; host = norm(url).split('/')[0].split('?')[0]
     r['already_listed'], r['same_site'] = [], []
@@ -185,6 +233,10 @@ def order(a):
     try: insert(n, cut(n, h), None if a.after else ' > '.join(up[1:]), first=a.first, after=a.after)
     except SystemExit: write(n, before); raise
     print(f'reordered in {n}: {h["text"]}')
+def rename(a):
+    n, h = one(a.what, a.source and lname(a.source)); lines = read(n); text = label(a.text)
+    lines[h['line']] = '#' * h['level'] + ' ' + (f'[{text}]({h["url"]})' if h['url'] and not a.no_link else text)
+    write(n, lines); print(f'renamed in {n}: {h["text"]} -> {text}' + (' (link taken off)' if h['url'] and a.no_link else ''))
 def remove(a):
     n, h = one(a.what, a.source and lname(a.source)); kids = [x for x in heads(read(n)) if h['line'] < x['line'] < h['end']]
     if kids and not a.with_children: die(f'"{h["text"]}" has {len(kids)} entries under it: ' + '; '.join(k['text'] for k in kids[:8]) + ('; ...' if len(kids) > 8 else '') + '. Add --with-children to remove them too')
@@ -300,6 +352,8 @@ def main():
     x = s.add_parser('move'); x.add_argument('what'); x.add_argument('--to', required=True); x.add_argument('--under'); x.add_argument('--from', dest='source'); x.add_argument('--new-category', action='store_true'); place(x)
     x = s.add_parser('order'); x.add_argument('what'); x.add_argument('--from', dest='source'); place(x, True).add_argument('--last', action='store_true')
     x = s.add_parser('remove'); x.add_argument('what'); x.add_argument('--from', dest='source'); x.add_argument('--with-children', action='store_true')
+    x = s.add_parser('rename'); x.add_argument('what'); x.add_argument('--text', required=True); x.add_argument('--from', dest='source'); x.add_argument('--no-link', action='store_true')
+    s.add_parser('recheck').add_argument('lists', nargs='*')
     s.add_parser('start'); s.add_parser('diff'); s.add_parser('test').add_argument('--live', action='store_true')
     s.add_parser('publish').add_argument('-m', dest='message', required=True)
     a = p.parse_args()
@@ -313,7 +367,7 @@ def main():
     elif a.cmd == 'diff': sys.exit(1 if diff()[1] else 0)
     elif a.cmd == 'test': sys.exit(0 if test(a.live) else 1)
     elif a.cmd == 'start': start()
-    else: {'add': add, 'move': move, 'order': order, 'remove': remove, 'publish': publish}[a.cmd](a)
+    else: {'add': add, 'move': move, 'order': order, 'rename': rename, 'recheck': recheck, 'remove': remove, 'publish': publish}[a.cmd](a)
 
 
 if __name__ == '__main__': main()
